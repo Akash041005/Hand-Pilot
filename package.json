@@ -1,0 +1,51 @@
+{
+  "name": "handpilot",
+  "version": "1.0.0",
+  "description": "Gesture-based computer control system",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "build": "electron-builder --win",
+    "pack": "electron-builder --dir"
+  },
+  "author": "HandPilot",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "@mediapipe/camera_utils": "^0.3.1640029074",
+    "@mediapipe/drawing_utils": "^0.3.1620248250",
+    "@mediapipe/hands": "^0.4.1675469240",
+    "@tensorflow/tfjs": "^4.14.0",
+    "electron-log": "^5.0.1",
+    "keyboardjs": "^2.7.0"
+  },
+  "build": {
+    "appId": "com.handpilot.app",
+    "productName": "HandPilot",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "HandPilot.exe"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asar": false
+  }
+}

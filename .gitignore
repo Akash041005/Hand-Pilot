@@ -1,0 +1,16 @@
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+.env
+.env.local
+.env.*.local
+dist/
+build/
+out/
+*.log
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+electron-builder.yml

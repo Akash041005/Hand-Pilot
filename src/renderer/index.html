@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' blob: https://cdn.jsdelivr.net https://www.gstatic.com;">
+  <title>HandPilot</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: transparent;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .container {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: rgba(26, 26, 46, 0.85);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 217, 255, 0.3);
+      -webkit-app-region: drag;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(22, 33, 62, 0.95);
+      border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+    }
+
+    .title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #00D9FF;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .title::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #00FF88;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .status {
+      font-size: 11px;
+      color: #8892B0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fps {
+      color: #00FF88;
+    }
+
+    .gesture-label {
+      color: #00D9FF;
+      font-weight: 500;
+    }
+
+    .camera-container {
+      position: relative;
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    #video {
+      display: none;
+    }
+
+    #canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px;
+      background: rgba(22, 33, 62, 0.95);
+      border-top: 1px solid rgba(0, 217, 255, 0.2);
+      -webkit-app-region: no-drag;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #fff;
+      background: rgba(0, 217, 255, 0.2);
+      border: 1px solid rgba(0, 217, 255, 0.4);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: rgba(0, 217, 255, 0.3);
+      border-color: #00D9FF;
+    }
+
+    .btn.active {
+      background: rgba(0, 255, 136, 0.2);
+      border-color: #00FF88;
+      color: #00FF88;
+    }
+
+    .btn.danger {
+      background: rgba(255, 107, 107, 0.2);
+      border-color: rgba(255, 107, 107, 0.4);
+    }
+
+    .btn.danger:hover {
+      background: rgba(255, 107, 107, 0.3);
+      border-color: #FF6B6B;
+    }
+
+    .error-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(26, 26, 46, 0.95);
+      color: #FF6B6B;
+      font-size: 12px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .error-overlay.hidden {
+      display: none;
+    }
+
+    .error-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title">HandPilot</div>
+      <div class="status">
+        <span class="fps" id="fps">0 FPS</span>
+        <span class="gesture-label" id="gesture">Idle</span>
+      </div>
+    </div>
+    
+    <div class="camera-container">
+      <video id="video" playsinline></video>
+      <canvas id="canvas"></canvas>
+      <div class="error-overlay" id="error">
+        <div class="error-icon">📷</div>
+        <div id="error-message">Camera not available</div>
+      </div>
+    </div>
+    
+    <div class="controls">
+      <button class="btn active" id="tracking-btn">Tracking</button>
+      <button class="btn danger" id="close-btn">Close</button>
+    </div>
+  </div>
+
+  <script src="lib/hands.js"></script>
+  <script src="utils/cursorOverlay.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
